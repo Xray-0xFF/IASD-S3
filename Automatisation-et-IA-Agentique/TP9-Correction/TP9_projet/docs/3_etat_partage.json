@@ -1,0 +1,563 @@
+{
+  "session.request": {
+    "value": "Préparez un bilan pédagogique des cours AI Agentic, Machine Learning et Deep Learning. Retrouvez les informations utiles dans les documents du module, calculez les volumes horaires, vérifiez les conflits du lundi et du mardi, examinez le planning scanné en annexe et produisez un rapport. Signalez toute contradiction entre les sources et ne modifiez pas le planning sans validation du responsable.",
+    "author": "Supervisor Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.354",
+    "provenance": "utilisateur",
+    "status": "reçue"
+  },
+  "session.id": {
+    "value": {
+      "session": "sess-e2dce943",
+      "context_id": "ctx-56335576"
+    },
+    "author": "Supervisor Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.354",
+    "provenance": "Supervisor",
+    "status": "actif"
+  },
+  "tp8.schedule": {
+    "value": [
+      {
+        "course": "AI Agentic",
+        "day": "Monday",
+        "start": 9,
+        "end": 12
+      },
+      {
+        "course": "Machine Learning",
+        "day": "Monday",
+        "start": 10,
+        "end": 12
+      },
+      {
+        "course": "Deep Learning",
+        "day": "Tuesday",
+        "start": 14,
+        "end": 17
+      }
+    ],
+    "author": "Supervisor Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.354",
+    "provenance": "base structurée TP 8",
+    "status": "référence"
+  },
+  "tasks.plan": {
+    "value": {
+      "T01": {
+        "name": "Recherche dans les supports du module",
+        "agent": "Document Agent",
+        "deps": [],
+        "mode": "parallèle",
+        "mechanism": "agent-as-a-tool"
+      },
+      "T02": {
+        "name": "Calcul des volumes horaires",
+        "agent": "Planning & Course Agent",
+        "deps": [],
+        "mode": "parallèle",
+        "mechanism": "agent-as-a-tool"
+      },
+      "T03": {
+        "name": "Contrôle du planning structuré",
+        "agent": "Planning & Course Agent",
+        "deps": [],
+        "mode": "parallèle",
+        "mechanism": "agent-as-a-tool"
+      },
+      "T04": {
+        "name": "Extraction du planning scanné",
+        "agent": "(Contract Net)",
+        "deps": [],
+        "mode": "parallèle",
+        "mechanism": "handoff"
+      },
+      "T05": {
+        "name": "Comparaison et arbitrage",
+        "agent": "Validation Agent",
+        "deps": [
+          "T01",
+          "T02",
+          "T03",
+          "T04"
+        ],
+        "mode": "après collecte",
+        "mechanism": "agent-as-a-tool"
+      },
+      "T06": {
+        "name": "Rapport final",
+        "agent": "Reporter Agent",
+        "deps": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05"
+        ],
+        "mode": "finale",
+        "mechanism": "agent-as-a-tool"
+      }
+    },
+    "author": "Supervisor Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.355",
+    "provenance": "décomposition Manager–Workers",
+    "status": "planifié"
+  },
+  "tasks.status": {
+    "value": {
+      "T01": {
+        "name": "Recherche dans les supports du module",
+        "agent": "Document Agent",
+        "status": "terminée",
+        "attempts": 1,
+        "mechanism": "agent-as-a-tool",
+        "error": null
+      },
+      "T02": {
+        "name": "Calcul des volumes horaires",
+        "agent": "Planning & Course Agent",
+        "status": "terminée",
+        "attempts": 1,
+        "mechanism": "agent-as-a-tool",
+        "error": null
+      },
+      "T03": {
+        "name": "Contrôle du planning structuré",
+        "agent": "Planning & Course Agent",
+        "status": "terminée",
+        "attempts": 1,
+        "mechanism": "agent-as-a-tool",
+        "error": null
+      },
+      "T04": {
+        "name": "Extraction du planning scanné",
+        "agent": "Multimodal / OCR Agent",
+        "status": "terminée",
+        "attempts": 1,
+        "mechanism": "handoff",
+        "error": null
+      },
+      "T05": {
+        "name": "Comparaison et arbitrage",
+        "agent": "Validation Agent",
+        "status": "terminée",
+        "attempts": 1,
+        "mechanism": "agent-as-a-tool",
+        "error": null
+      },
+      "T06": {
+        "name": "Rapport final",
+        "agent": "Reporter Agent",
+        "status": "terminée",
+        "attempts": 1,
+        "mechanism": "agent-as-a-tool",
+        "error": null
+      }
+    },
+    "author": "Supervisor Agent",
+    "version": 18,
+    "timestamp": "2026-12-09T16:53:03.789",
+    "provenance": "Supervisor",
+    "status": "suivi"
+  },
+  "docs.passages": {
+    "value": {
+      "AI Agentic": [
+        {
+          "doc": "fiches_cours_master.md",
+          "section": "AI Agentic",
+          "version": "1.0",
+          "statut": "valide",
+          "texte": "Cours AI Agentic : conception d'agents IA (prompts, outils, mémoire, systèmes multi-agents).\nOrganisation : 6 séances de 3 heures. Niveau : Master.",
+          "score": 12.733
+        }
+      ],
+      "Machine Learning": [
+        {
+          "doc": "fiches_cours_master.md",
+          "section": "Machine Learning",
+          "version": "1.0",
+          "statut": "valide",
+          "texte": "Cours Machine Learning : apprentissage supervisé et non supervisé, évaluation des modèles.\nOrganisation : 8 séances de 2 heures. Niveau : Master.",
+          "score": 14.291
+        }
+      ],
+      "Deep Learning": [
+        {
+          "doc": "fiches_cours_master.md",
+          "section": "Deep Learning",
+          "version": "1.0",
+          "statut": "valide",
+          "texte": "Cours Deep Learning : réseaux de neurones profonds, CNN, RNN et Transformers.\nOrganisation : 5 séances de 3 heures. Niveau : Master.",
+          "score": 14.291
+        }
+      ]
+    },
+    "author": "Document Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.365",
+    "provenance": "documents du module (TP 7 + TP 9)",
+    "status": "vérifié"
+  },
+  "docs.schedule": {
+    "value": [
+      {
+        "course": "AI Agentic",
+        "day": "Monday",
+        "start": 9.0,
+        "end": 12.0,
+        "uncertain": [],
+        "confidence": 1.0,
+        "provenance": "document planning_officiel_s3.md — Lundi (v2.0)",
+        "raw_line": "AI Agentic : lundi 9h00 - 12h00"
+      },
+      {
+        "course": "Machine Learning",
+        "day": "Monday",
+        "start": 10.0,
+        "end": 12.0,
+        "uncertain": [],
+        "confidence": 1.0,
+        "provenance": "document planning_officiel_s3.md — Lundi (v2.0)",
+        "raw_line": "Machine Learning : lundi 10h00 - 12h00"
+      },
+      {
+        "course": "Deep Learning",
+        "day": "Tuesday",
+        "start": 14.0,
+        "end": 17.0,
+        "uncertain": [],
+        "confidence": 1.0,
+        "provenance": "document planning_officiel_s3.md — Mardi (v2.0)",
+        "raw_line": "Deep Learning : mardi 14h00 - 17h00"
+      }
+    ],
+    "author": "Document Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.365",
+    "provenance": "planning officiel documenté",
+    "status": "vérifié"
+  },
+  "planning.conflicts": {
+    "value": {
+      "Monday": {
+        "day": "Monday",
+        "sessions": [
+          {
+            "course": "AI Agentic",
+            "start": 9.0,
+            "end": 12.0
+          },
+          {
+            "course": "Machine Learning",
+            "start": 10.0,
+            "end": 12.0
+          }
+        ],
+        "conflicts": [
+          {
+            "day": "Monday",
+            "course_1": "AI Agentic",
+            "course_2": "Machine Learning",
+            "slot_1": "9h-12h",
+            "slot_2": "10h-12h",
+            "overlap_start": 10.0,
+            "overlap_end": 12.0,
+            "overlap_hours": "2"
+          }
+        ],
+        "has_conflict": true,
+        "anomalies": []
+      },
+      "Tuesday": {
+        "day": "Tuesday",
+        "sessions": [
+          {
+            "course": "Deep Learning",
+            "start": 14.0,
+            "end": 17.0
+          }
+        ],
+        "conflicts": [],
+        "has_conflict": false,
+        "anomalies": []
+      }
+    },
+    "author": "Planning & Course Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.366",
+    "provenance": "base structurée TP 8 + Schedule_Checker",
+    "status": "vérifié"
+  },
+  "planning.volumes": {
+    "value": {
+      "hours": {
+        "AI Agentic": 18,
+        "Machine Learning": 16,
+        "Deep Learning": 15
+      },
+      "total": 49,
+      "courses": {
+        "AI Agentic": {
+          "name": "AI Agentic",
+          "sessions": 6,
+          "hours_per_session": 3,
+          "level": "Master"
+        },
+        "Machine Learning": {
+          "name": "Machine Learning",
+          "sessions": 8,
+          "hours_per_session": 2,
+          "level": "Master"
+        },
+        "Deep Learning": {
+          "name": "Deep Learning",
+          "sessions": 5,
+          "hours_per_session": 3,
+          "level": "Master"
+        }
+      },
+      "missing": [],
+      "trace": "**Demande :** Quel est le volume horaire total des trois cours ?\n\n**Analyse :** intention = `total_hours` (Volume horaire total) — volume horaire de plusieurs cours → Course_Search ×n puis Calculator. Cours : — ; jours : — ; outils prévus : Course_Search, Calculator.\n\n| It. | Raisonnement | Outil | Arguments | Observation |\n|---|---|---|---|---|\n| 1 | Il me faut les données du cours « AI Agentic » → Course_Search | Course_Search | `{\"course_name\": \"AI Agentic\"}` | AI Agentic : 6 séances × 3 h (Master) |\n| 2 | Il me faut les données du cours « Machine Learning » → Course_Search | Course_Search | `{\"course_name\": \"Machine Learning\"}` | Machine Learning : 8 séances × 2 h (Master) |\n| 3 | Il me faut les données du cours « Deep Learning » → Course_Search | Course_Search | `{\"course_name\": \"Deep Learning\"}` | Deep Learning : 5 séances × 3 h (Master) |\n| 4 | Volume de AI Agentic = séances × heures/séance → Calculator | Calculator | `{\"operation\": \"multiply\", \"a\": 6, \"b\": 3}` | 6 × 3 = 18 |\n| 5 | Volume de Machine Learning = séances × heures/séance → Calculator | Calculator | `{\"operation\": \"multiply\", \"a\": 8, \"b\": 2}` | 8 × 2 = 16 |\n| 6 | Volume de Deep Learning = séances × heures/séance → Calculator | Calculator | `{\"operation\": \"multiply\", \"a\": 5, \"b\": 3}` | 5 × 3 = 15 |\n| 7 | Total partiel 18 h + Machine Learning (16 h) → Calculator | Calculator | `{\"operation\": \"add\", \"a\": 18, \"b\": 16}` | 18 + 16 = 34 |\n| 8 | Total partiel 34 h + Deep Learning (15 h) → Calculator | Calculator | `{\"operation\": \"add\", \"a\": 34, \"b\": 15}` | 34 + 15 = 49 |\n| 9 | Toutes les informations nécessaires sont disponibles → réponse finale. | — | | — |\n\n*8 appel(s) d'outils — 9 itération(s) — arrêt : final — moteur : règles*",
+      "answer": "Le volume horaire total est de **49 heures** (AI Agentic 18 h + Machine Learning 16 h + Deep Learning 15 h).",
+      "tools": [
+        "Course_Search",
+        "Course_Search",
+        "Course_Search",
+        "Calculator",
+        "Calculator",
+        "Calculator",
+        "Calculator",
+        "Calculator"
+      ]
+    },
+    "author": "Planning & Course Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.367",
+    "provenance": "base structurée TP 8 + Calculator",
+    "status": "vérifié"
+  },
+  "contract_net.T04": {
+    "value": {
+      "task": "extraire les horaires du planning scanné (OCR/vision + horaires structurés)",
+      "required": [
+        "ocr_or_vision",
+        "structured_schedule"
+      ],
+      "proposals": [
+        {
+          "agent": "Document Agent",
+          "performative": "PROPOSE",
+          "cost": 3,
+          "delay_min": 2,
+          "competence": "OCR et extraction de texte – bonne",
+          "capabilities": [
+            "document_search",
+            "ocr_or_vision"
+          ]
+        },
+        {
+          "agent": "Multimodal / OCR Agent",
+          "performative": "PROPOSE",
+          "cost": 5,
+          "delay_min": 2,
+          "competence": "OCR, analyse d'image et structuration – très bonne",
+          "capabilities": [
+            "iot_sensors",
+            "ocr_or_vision",
+            "structured_schedule"
+          ]
+        },
+        {
+          "agent": "Planning & Course Agent",
+          "performative": "PROPOSE",
+          "cost": 2,
+          "delay_min": 1,
+          "competence": "Calcul et contrôle des horaires ; pas d'OCR",
+          "capabilities": [
+            "calculation",
+            "course_search",
+            "schedule_check"
+          ]
+        }
+      ],
+      "selected": "Multimodal / OCR Agent",
+      "rejected": [
+        {
+          "agent": "Document Agent",
+          "cost": 3,
+          "motif": "compétence obligatoire manquante : structured_schedule"
+        },
+        {
+          "agent": "Planning & Course Agent",
+          "cost": 2,
+          "motif": "compétence obligatoire manquante : ocr_or_vision, structured_schedule"
+        }
+      ],
+      "rule": "1) compétences obligatoires ; 2) coût le plus faible ; 3) délai ; 4) niveau de compétence",
+      "reason": "Multimodal / OCR Agent est le seul candidat disposant à la fois de l'OCR/vision et de la structuration des horaires ; le coût n'intervient qu'entre candidats éligibles."
+    },
+    "author": "Supervisor Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.368",
+    "provenance": "Contract Net",
+    "status": "décidé"
+  },
+  "ocr.result": {
+    "value": {
+      "engine": "Tesseract OCR",
+      "raw_text": "PLANNING PROVISOIRE - S3 (transmis par le groupe, non valid:\nCours Jour Debut Fin\n\nAI Agentic Lundi 9h00 12h00\n\nMachine Learning Lundi 13h00 15h00\n\nDeep Learning Mardi 14h00 (sis\n\nDocument de demonstration genere par le projet TP 9 (fictif)\n",
+      "entries": [
+        {
+          "course": "AI Agentic",
+          "day": "Monday",
+          "start": 9.0,
+          "end": 12.0,
+          "uncertain": [],
+          "confidence": 1.0,
+          "provenance": "image/OCR (Tesseract OCR) — Planning provisoire transmis par un groupe (source non validée) — IMAGE DE DÉMONSTRATION",
+          "raw_line": "AI Agentic Lundi 9h00 12h00"
+        },
+        {
+          "course": "Machine Learning",
+          "day": "Monday",
+          "start": 13.0,
+          "end": 15.0,
+          "uncertain": [],
+          "confidence": 1.0,
+          "provenance": "image/OCR (Tesseract OCR) — Planning provisoire transmis par un groupe (source non validée) — IMAGE DE DÉMONSTRATION",
+          "raw_line": "Machine Learning Lundi 13h00 15h00"
+        },
+        {
+          "course": "Deep Learning",
+          "day": "Tuesday",
+          "start": 14.0,
+          "end": null,
+          "uncertain": [
+            "end"
+          ],
+          "confidence": 0.75,
+          "provenance": "image/OCR (Tesseract OCR) — Planning provisoire transmis par un groupe (source non validée) — IMAGE DE DÉMONSTRATION",
+          "raw_line": "Deep Learning Mardi 14h00 (sis"
+        }
+      ],
+      "document_label": "Planning provisoire transmis par un groupe (source non validée) — IMAGE DE DÉMONSTRATION",
+      "source_status": "provisoire — non validée",
+      "image_name": "planning_provisoire_DEMO.png",
+      "warnings": []
+    },
+    "author": "Multimodal / OCR Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.787",
+    "provenance": "image planning_provisoire_DEMO.png (Tesseract OCR)",
+    "status": "non validé"
+  },
+  "validation.result": {
+    "value": {
+      "strategy": "Late Fusion (comparaison au niveau des décisions, chaque source traitée séparément)",
+      "rows": [
+        {
+          "course": "AI Agentic",
+          "day": "Monday",
+          "structured": "9h–12h",
+          "documents": "9h–12h",
+          "ocr": "9h–12h",
+          "status": "concordant",
+          "decision": "aucune action"
+        },
+        {
+          "course": "Machine Learning",
+          "day": "Monday",
+          "structured": "10h–12h",
+          "documents": "10h–12h",
+          "ocr": "13h–15h",
+          "status": "DIVERGENT",
+          "decision": "signaler ; validation du responsable avant toute mise à jour"
+        },
+        {
+          "course": "Deep Learning",
+          "day": "Tuesday",
+          "structured": "14h–17h",
+          "documents": "14h–17h",
+          "ocr": "14h–inconnu",
+          "status": "incertain (end)",
+          "decision": "valeur illisible marquée inconnue → vérification humaine"
+        }
+      ],
+      "divergences": [
+        {
+          "course": "Machine Learning",
+          "day": "Monday",
+          "structured": "10h–12h",
+          "documents": "10h–12h",
+          "ocr": "13h–15h",
+          "fields": [
+            "start/end"
+          ]
+        }
+      ],
+      "uncertain": [
+        {
+          "course": "Deep Learning",
+          "day": "Tuesday",
+          "fields": [
+            "end"
+          ],
+          "raw": "Deep Learning Mardi 14h00 (sis"
+        }
+      ],
+      "structured_conflicts": [
+        {
+          "day": "Monday",
+          "course_1": "AI Agentic",
+          "course_2": "Machine Learning",
+          "slot_1": "9h-12h",
+          "slot_2": "10h-12h",
+          "overlap_start": 10.0,
+          "overlap_end": 12.0,
+          "overlap_hours": "2"
+        }
+      ],
+      "decisions": [
+        "Escalade au responsable du Master : divergences entre sources à arbitrer ; aucune source n'est modifiée automatiquement."
+      ],
+      "evidence_complete": true,
+      "ocr_status": "source non validée"
+    },
+    "author": "Validation Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.788",
+    "provenance": "fusion tardive des 3 sources",
+    "status": "en attente de validation humaine"
+  },
+  "report.final": {
+    "value": "# Bilan pédagogique — AI Agentic, Machine Learning, Deep Learning\n*Généré le 09/12/2026 à 16:53*\n\n## 1. Demande et agents mobilisés\n> Préparez un bilan pédagogique des cours AI Agentic, Machine Learning et Deep Learning. Retrouvez les informations utiles dans les documents du module, calculez les volumes horaires, vérifiez les conflits du lundi et du mardi, examinez le planning scanné en annexe et produisez un rapport. Signalez toute contradiction entre les sources et ne modifiez pas le planning sans validation du responsable.\n\n- Session : `sess-e2dce943` — orchestration : LangGraph (StateGraph, branches parallèles)\n- Agents ayant terminé une tâche : Document Agent, Multimodal / OCR Agent, Planning & Course Agent, Validation Agent\n- Sources documentaires : fiches_cours_master.md, planning_officiel_s3.md\n\n## 2. Volumes horaires (Planning & Course Agent, outils TP 8)\n| Cours | Séances | Heures/séance | Volume horaire |\n|---|---|---|---|\n| AI Agentic | 6 | 3 | **18 h** |\n| Machine Learning | 8 | 2 | **16 h** |\n| Deep Learning | 5 | 3 | **15 h** |\n| **Total** | | | **49 h** |\n\n## 3. Conflits du planning structuré (Schedule_Checker)\n- **Lundi** : AI Agentic (9h-12h) et Machine Learning (10h-12h) se chevauchent de 10h à 12h (2 h).\n\n## Synthèse des calculs\n- Cours au volume le plus important : **AI Agentic** (18 h).\n- Volume horaire total analysé : **49 h** sur 3 cours.\n- 1 conflit(s) à résoudre : réorganiser les créneaux concernés.\n\n## 4. Horaires extraits du planning scanné (OCR)\n- Source : **Planning provisoire transmis par un groupe (source non validée) — IMAGE DE DÉMONSTRATION** — statut : provisoire — non validée — moteur : Tesseract OCR\n\n| Cours | Jour | Début | Fin | Champs incertains |\n|---|---|---|---|---|\n| AI Agentic | lundi | 9h | 12h | — |\n| Machine Learning | lundi | 13h | 15h | — |\n| Deep Learning | mardi | 14h | inconnu | end |\n\n## 5. Divergences entre sources (provenance et statut)\nStratégie : Late Fusion (comparaison au niveau des décisions, chaque source traitée séparément).\n\n| Cours | Jour | Base TP 8 | Documents | OCR (provisoire) | Statut | Décision |\n|---|---|---|---|---|---|---|\n| AI Agentic | lundi | 9h–12h | 9h–12h | 9h–12h | concordant | aucune action |\n| Machine Learning | lundi | 10h–12h | 10h–12h | 13h–15h | DIVERGENT | signaler ; validation du responsable avant toute mise à jour |\n| Deep Learning | mardi | 14h–17h | 14h–17h | 14h–inconnu | incertain (end) | valeur illisible marquée inconnue → vérification humaine |\n\n## 7. Erreurs, tâches non terminées et actions à approuver\n- Toutes les tâches sont terminées.\n- Escalade au responsable du Master : divergences entre sources à arbitrer ; aucune source n'est modifiée automatiquement.\n- Le planning officiel n'a pas été modifié ; aucune notification n'a été envoyée.",
+    "author": "Reporter Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.789",
+    "provenance": "Reporter Agent + Report_Generator",
+    "status": "brouillon (non diffusé)"
+  },
+  "session.final": {
+    "value": {
+      "answer": "# Bilan pédagogique — AI Agentic, Machine Learning, Deep Learning\n*Généré le 09/12/2026 à 16:53*\n\n## 1. Demande et agents mobilisés\n> Préparez un bilan pédagogique des cours AI Agentic, Machine Learning et Deep Learning. Retrouvez les informations utiles dans les documents du module, calculez les volumes horaires, vérifiez les conflits du lundi et du mardi, examinez le planning scanné en annexe et produisez un rapport. Signalez toute contradiction entre les sources et ne modifiez pas le planning sans validation du responsable.\n\n- Session : `sess-e2dce943` — orchestration : LangGraph (StateGraph, branches parallèles)\n- Agents ayant terminé une tâche : Document Agent, Multimodal / OCR Agent, Planning & Course Agent, Validation Agent\n- Sources documentaires : fiches_cours_master.md, planning_officiel_s3.md\n\n## 2. Volumes horaires (Planning & Course Agent, outils TP 8)\n| Cours | Séances | Heures/séance | Volume horaire |\n|---|---|---|---|\n| AI Agentic | 6 | 3 | **18 h** |\n| Machine Learning | 8 | 2 | **16 h** |\n| Deep Learning | 5 | 3 | **15 h** |\n| **Total** | | | **49 h** |\n\n## 3. Conflits du planning structuré (Schedule_Checker)\n- **Lundi** : AI Agentic (9h-12h) et Machine Learning (10h-12h) se chevauchent de 10h à 12h (2 h).\n\n## Synthèse des calculs\n- Cours au volume le plus important : **AI Agentic** (18 h).\n- Volume horaire total analysé : **49 h** sur 3 cours.\n- 1 conflit(s) à résoudre : réorganiser les créneaux concernés.\n\n## 4. Horaires extraits du planning scanné (OCR)\n- Source : **Planning provisoire transmis par un groupe (source non validée) — IMAGE DE DÉMONSTRATION** — statut : provisoire — non validée — moteur : Tesseract OCR\n\n| Cours | Jour | Début | Fin | Champs incertains |\n|---|---|---|---|---|\n| AI Agentic | lundi | 9h | 12h | — |\n| Machine Learning | lundi | 13h | 15h | — |\n| Deep Learning | mardi | 14h | inconnu | end |\n\n## 5. Divergences entre sources (provenance et statut)\nStratégie : Late Fusion (comparaison au niveau des décisions, chaque sourc",
+      "status": {
+        "T01": "terminée",
+        "T02": "terminée",
+        "T03": "terminée",
+        "T04": "terminée",
+        "T05": "terminée",
+        "T06": "terminée"
+      }
+    },
+    "author": "Supervisor Agent",
+    "version": 1,
+    "timestamp": "2026-12-09T16:53:03.791",
+    "provenance": "Supervisor",
+    "status": "terminé"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "AI Agentic": {
+    "sessions": 6,
+    "hours_per_session": 3,
+    "level": "Master"
+  },
+  "Machine Learning": {
+    "sessions": 8,
+    "hours_per_session": 2,
+    "level": "Master"
+  },
+  "Deep Learning": {
+    "sessions": 5,
+    "hours_per_session": 3,
+    "level": "Master"
+  }
+}

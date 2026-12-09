@@ -1,0 +1,44 @@
+[
+  {
+    "nom": "descriptif_module.md",
+    "type": "Descriptif du module",
+    "version": "1.0",
+    "date": "2026-09-15",
+    "statut": "valide"
+  },
+  {
+    "nom": "support_cours_prompting.md",
+    "type": "Support de cours",
+    "version": "1.0",
+    "date": "2026-09-20",
+    "statut": "valide"
+  },
+  {
+    "nom": "consignes_tp_v1.md",
+    "type": "Consignes de TP (ancienne version)",
+    "version": "1.0",
+    "date": "2026-10-05",
+    "statut": "obsolète — remplacée par la version 2.0"
+  },
+  {
+    "nom": "consignes_tp_v2.md",
+    "type": "Consignes de TP (version à jour)",
+    "version": "2.0",
+    "date": "2026-11-10",
+    "statut": "valide — remplace la version 1.0"
+  },
+  {
+    "nom": "calendrier_module.md",
+    "type": "Calendrier",
+    "version": "1.1",
+    "date": "2026-11-12",
+    "statut": "valide"
+  },
+  {
+    "nom": "faq_etudiants.md",
+    "type": "FAQ",
+    "version": "1.0",
+    "date": "2026-10-01",
+    "statut": "valide"
+  }
+]

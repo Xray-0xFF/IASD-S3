@@ -1,0 +1,16 @@
+[
+  {
+    "nom": "fiches_cours_master.md",
+    "type": "Fiches des cours",
+    "version": "1.0",
+    "date": "2026-09-10",
+    "statut": "valide"
+  },
+  {
+    "nom": "planning_officiel_s3.md",
+    "type": "Planning officiel",
+    "version": "2.0",
+    "date": "2026-11-02",
+    "statut": "valide"
+  }
+]

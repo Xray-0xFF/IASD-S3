@@ -1,0 +1,18 @@
+# Interface graphique
+customtkinter>=5.2
+pillow>=10.0
+# IA (Gemini) — SDK officiel
+google-genai>=1.0
+tenacity>=8.2.3,<9.2.0   # compatibilité google-genai / langgraph
+# Orchestration multi-agents et interopérabilité
+langgraph>=0.2
+mcp>=1.0
+# Lecture et export de documents
+pypdf>=4.0
+python-docx>=1.1
+openpyxl>=3.1
+reportlab>=4.0
+# Optionnels :
+# keyring   -> mémorisation sécurisée de la clé API
+# pyttsx3   -> synthèse vocale (D.4)
+# Tesseract OCR (logiciel système) -> OCR hors-ligne du planning scanné

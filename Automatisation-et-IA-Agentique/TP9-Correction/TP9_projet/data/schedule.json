@@ -1,0 +1,20 @@
+[
+  {
+    "course": "AI Agentic",
+    "day": "Monday",
+    "start": 9,
+    "end": 12
+  },
+  {
+    "course": "Machine Learning",
+    "day": "Monday",
+    "start": 10,
+    "end": 12
+  },
+  {
+    "course": "Deep Learning",
+    "day": "Tuesday",
+    "start": 14,
+    "end": 17
+  }
+]
